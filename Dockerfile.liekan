@@ -15,7 +15,7 @@ ENV DATABASE_URL=postgresql://user:pass@localhost:5432/dummy
 ENV NEXT_TELEMETRY_DISABLED=1
 ARG SKIP_BUILD_GEO
 ENV SKIP_BUILD_GEO=$SKIP_BUILD_GEO
-RUN --mount=type=cache,id=liekan-prisma-engines,target=/root/.cache/prisma \
+RUN --mount=type=cache,id=s/a72b466b-ab21-4d8a-94c6-66c8082391db-root/.cache/prisma,target=/root/.cache/prisma \
     . ./config/liekan/build-resources.sh && \
     RAYON_NUM_THREADS=1 NODE_OPTIONS="--max-old-space-size=$liekan_build_node_heap_mib --use-env-proxy" pnpm build:docker
 RUN pnpm licenses list --json > /tmp/liekan-licenses.json && node scripts/liekan-license-inventory.mjs /tmp/liekan-licenses.json
