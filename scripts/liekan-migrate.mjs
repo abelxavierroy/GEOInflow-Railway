@@ -51,7 +51,7 @@ async function applyTransactionalMigrations(schema, migrations) {
         console.log(`Liekan migration applied: ${name}`);
       }
     },
-    { timeout: 60000 },
+    { timeout: 3600000, maxWait: 60000 },
   );
 }
 
